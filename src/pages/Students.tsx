@@ -344,6 +344,11 @@ async function handleDelete(student: Student) {
           src={`${API_BASE_URL}${selectedStudent.photoUrl}`}
           alt={selectedStudent.name}
           className="student-details-photo"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src =
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23dbeafe'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%232563eb'/%3E%3Cpath d='M14 54c2-10 9-16 18-16s16 6 18 16' fill='%232563eb'/%3E%3C/svg%3E";
+          }}
         />
       ) : (
         <div className="student-details-photo-placeholder">
@@ -620,6 +625,11 @@ async function handleDelete(student: Student) {
                         className="student-photo"
                         title="Click to view photo"
                         onClick={() => setPreviewPhoto(student.photoUrl ?? null)}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src =
+                            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23dbeafe'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%232563eb'/%3E%3Cpath d='M14 54c2-10 9-16 18-16s16 6 18 16' fill='%232563eb'/%3E%3C/svg%3E";
+                        }}
                         style={{ cursor: "pointer" }}
                       />
                     ) : (
